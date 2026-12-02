@@ -1,3 +1,5 @@
+import { useEffect, useState } from "react"
+
 import {
   Sheet,
   SheetContent,
@@ -73,13 +75,22 @@ function NavItem({link, label, index} : NavItemProps & {index: number}) {
 }
 
 export function MobileMenu() {
-  const now = new Date();
+  const [time, setTime] = useState("--:--")
 
-  const time = now.toLocaleTimeString("vi-VN", {
-      hour: "2-digit",
-      minute: "2-digit",
-      hour12: false,
-  });
+  useEffect(() => {
+    const updateTime = () => {
+      setTime(new Date().toLocaleTimeString("vi-VN", {
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: false,
+      }))
+    }
+
+    updateTime()
+    const intervalId = window.setInterval(updateTime, 60_000)
+
+    return () => window.clearInterval(intervalId)
+  }, [])
 
   return (
     <div className="hidden max-md:block">
