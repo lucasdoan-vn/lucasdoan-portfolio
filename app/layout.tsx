@@ -42,7 +42,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       suppressHydrationWarning
       lang="en"
-      className={`${baseFont.variable} ${displayFont.variable} ${outlineFont.variable} min-w-sm h-full antialiased`}
+      className={`${baseFont.variable} ${displayFont.variable} ${outlineFont.variable} min-w-xs h-full antialiased`}
     >
       <body className="min-h-full flex flex-col font-base">
         <ThemeProvider
